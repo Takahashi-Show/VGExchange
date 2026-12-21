@@ -8,7 +8,7 @@ export default function RecentTrades({ trades, pair }: { trades: PublicTrade[]; 
   const qtyDecimals = Math.min(pair.qty_precision, 4);
   const fmtQty = (v: number) => (v >= 100000 ? formatCompact(v, 2) : formatQty(v, qtyDecimals));
   return (
-    <div className="flex-1 min-w-[190px] h-full flex flex-col border-r border-line bg-panel">
+    <div className="w-full h-full min-w-0 flex flex-col bg-panel xl:border-r border-line">
       <div className="h-[30px] shrink-0 flex items-center justify-between px-3">
         <span className="text-sm font-semibold text-ink">最新成交</span>
         <span className="text-2xs text-muted2">实时逐笔</span>

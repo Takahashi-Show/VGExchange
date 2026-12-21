@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import clsx from 'clsx';
 import { ChevronDown, Search, Star, TrendingUp } from 'lucide-react';
 import Modal from '../ui/Modal';
 import CoinIcon, { CoinPairIcon } from '../ui/CoinIcon';
@@ -46,6 +47,7 @@ export default function TradeClient({ symbol, initialMode = 'spot' }: { symbol: 
   const [onlyCurrent, setOnlyCurrent] = useState(true);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [pickerQuery, setPickerQuery] = useState('');
+  const [bookTab, setBookTab] = useState<'book' | 'trades' | 'depth'>('book');
   const [nowTs, setNowTs] = useState(Date.now());
 
   useEffect(() => {
@@ -183,7 +185,7 @@ export default function TradeClient({ symbol, initialMode = 'spot' }: { symbol: 
   const name = currencies.find((c) => c.code === pair.base)?.name || pair.base;
 
   return (
-    <div className="flex flex-col xl:h-[calc(100vh-148px)] xl:min-h-[760px] xl:overflow-hidden">
+    <div className="flex flex-col md:h-[calc(100vh-148px)] md:min-h-[720px] md:overflow-hidden xl:min-h-[760px]">
       {/* pair info bar */}
       <div className="h-[62px] shrink-0 border-b border-line bg-panel flex items-center gap-3 lg:gap-5 px-3 lg:px-4 overflow-x-auto no-scrollbar">
         <button onClick={() => { setPickerOpen(true); setPickerQuery(''); }} className="flex items-center gap-2.5 shrink-0 h-10 px-2 -ml-2 rounded-lg hover:bg-[var(--hover)] transition-colors">
@@ -256,37 +258,43 @@ export default function TradeClient({ symbol, initialMode = 'spot' }: { symbol: 
       )}
 
       {/* main workspace */}
-      <div className="flex-1 flex flex-col xl:flex-row min-h-0">
+      <div className="trade-layout flex-1 min-h-0">
         <TradeWatchlist symbol={symbol} watchlist={watchlist} onToggle={toggleWatch} user={user} />
 
-        <div className="flex-1 min-w-0 flex flex-col min-h-0">
-          <div className="h-[380px] xl:h-auto xl:flex-1 xl:min-h-0 flex flex-col">
-            <KlineChart symbol={symbol} pair={pair} ticker={ticker} />
+        <div className="tl-chart">
+          <KlineChart symbol={symbol} pair={pair} ticker={ticker} />
+        </div>
+
+        <div className="tl-book">
+          <div className="xl:hidden h-9 shrink-0 flex items-center gap-1 px-3 border-b border-line">
+            {([
+              { key: 'book', label: '盘口' },
+              { key: 'trades', label: '最新成交' },
+              { key: 'depth', label: '深度图' },
+            ] as const).map((t) => (
+              <button
+                key={t.key}
+                onClick={() => setBookTab(t.key)}
+                className={`h-7 px-2.5 rounded text-sm transition-colors ${bookTab === t.key ? 'bg-panel3 text-ink font-medium' : 'text-muted hover:text-ink'}`}
+              >
+                {t.label}
+              </button>
+            ))}
           </div>
-          <div className="h-[262px] shrink-0 flex border-t border-line overflow-x-auto scroll-thin bg-panel">
-            <OrderBook depth={depth} pair={pair} ticker={ticker} />
-            <RecentTrades trades={publicTrades} pair={pair} />
-            <DepthChart depth={depth} pair={pair} ticker={ticker} />
-          </div>
-          <div className="h-[248px] xl:h-[212px] shrink-0 border-t border-line">
-            <BottomTabs
-              symbol={symbol}
-              user={user}
-              pairs={pairs}
-              ordersOpen={ordersOpen}
-              ordersHistory={ordersHistory}
-              trades={trades}
-              positions={positions}
-              loaded={ordersLoaded}
-              onlyCurrent={onlyCurrent}
-              setOnlyCurrent={setOnlyCurrent}
-              onRefresh={onDone}
-              onGoLogin={onGoLogin}
-            />
+          <div className="flex-1 min-h-0 flex">
+            <div className={clsx('min-h-0 min-w-0 xl:flex-none xl:w-[248px]', bookTab === 'book' ? 'flex flex-1' : 'hidden xl:flex')}>
+              <OrderBook depth={depth} pair={pair} ticker={ticker} />
+            </div>
+            <div className={clsx('min-h-0 min-w-0 xl:flex-1', bookTab === 'trades' ? 'flex flex-1' : 'hidden xl:flex')}>
+              <RecentTrades trades={publicTrades} pair={pair} />
+            </div>
+            <div className={clsx('min-h-0 min-w-0 xl:flex-1', bookTab === 'depth' ? 'flex flex-1' : 'hidden xl:flex')}>
+              <DepthChart depth={depth} pair={pair} ticker={ticker} />
+            </div>
           </div>
         </div>
 
-        <div className="xl:w-[304px] 2xl:w-[322px] shrink-0 border-t xl:border-t-0 xl:border-l border-line bg-panel xl:h-full xl:min-h-0">
+        <div className="tl-order">
           <OrderPanel
             symbol={symbol}
             pair={pair}
@@ -296,6 +304,23 @@ export default function TradeClient({ symbol, initialMode = 'spot' }: { symbol: 
             overview={overview}
             user={user}
             onDone={onDone}
+          />
+        </div>
+
+        <div className="tl-tabs">
+          <BottomTabs
+            symbol={symbol}
+            user={user}
+            pairs={pairs}
+            ordersOpen={ordersOpen}
+            ordersHistory={ordersHistory}
+            trades={trades}
+            positions={positions}
+            loaded={ordersLoaded}
+            onlyCurrent={onlyCurrent}
+            setOnlyCurrent={setOnlyCurrent}
+            onRefresh={onDone}
+            onGoLogin={onGoLogin}
           />
         </div>
       </div>

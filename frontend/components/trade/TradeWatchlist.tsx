@@ -59,7 +59,7 @@ export default function TradeWatchlist({ symbol, watchlist, onToggle, user }: Pr
   };
 
   return (
-    <aside className="hidden xl:flex w-[224px] shrink-0 flex-col border-r border-line bg-panel min-h-0 h-full">
+    <aside className="tl-watch w-[224px] shrink-0 flex-col border-r border-line bg-panel min-h-0 h-full">
       <div className="px-3 pt-3 pb-2 shrink-0">
         <div className="flex items-center justify-between mb-2">
           <span className="text-md font-semibold text-ink">自选</span>

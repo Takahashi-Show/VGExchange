@@ -319,23 +319,23 @@ export default function MarketsPage() {
             />
           ) : (
             <div className="overflow-x-auto scroll-thin">
-              <table className="table-vg min-w-[900px]">
+              <table className="table-vg min-w-full sm:min-w-[680px] lg:min-w-[900px]">
                 <thead>
                   <tr>
-                    <th className="w-[230px]">币种</th>
+                    <th className="sm:w-[230px]">币种</th>
                     <th className="text-right">
                       <button className="inline-flex items-center gap-1 hover:text-ink" onClick={() => changeSort('price')}>最新价 {sortKey === 'price' ? (sortDir === 'desc' ? <ArrowDown size={12} /> : <ArrowUp size={12} />) : <ArrowUpDown size={12} className="opacity-50" />}</button>
                     </th>
                     <th className="text-right">
                       <button className="inline-flex items-center gap-1 hover:text-ink" onClick={() => changeSort('change')}>24h 涨跌幅 {sortKey === 'change' ? (sortDir === 'desc' ? <ArrowDown size={12} /> : <ArrowUp size={12} />) : <ArrowUpDown size={12} className="opacity-50" />}</button>
                     </th>
-                    <th className="text-right">24h 最高 / 最低</th>
-                    <th className="text-right">24h 成交量</th>
-                    <th className="text-right">
+                    <th className="text-right hidden lg:table-cell">24h 最高 / 最低</th>
+                    <th className="text-right hidden md:table-cell">24h 成交量</th>
+                    <th className="text-right hidden sm:table-cell">
                       <button className="inline-flex items-center gap-1 hover:text-ink" onClick={() => changeSort('volume')}>24h 成交额 {sortKey === 'volume' ? (sortDir === 'desc' ? <ArrowDown size={12} /> : <ArrowUp size={12} />) : <ArrowUpDown size={12} className="opacity-50" />}</button>
                     </th>
-                    <th className="text-right w-[120px]">24h 走势</th>
-                    <th className="text-right w-[76px]">操作</th>
+                    <th className="text-right w-[120px] hidden lg:table-cell">24h 走势</th>
+                    <th className="text-right w-[76px] hidden sm:table-cell">操作</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -359,33 +359,33 @@ export default function MarketsPage() {
                                 <span className="font-semibold text-md text-ink">{pair.base}<span className="text-muted font-normal">/{pair.quote}</span></span>
                               </div>
                               <div className="flex items-center gap-1.5 mt-0.5">
-                                <span className="text-xs text-muted truncate max-w-[84px]">{currencies.find((c) => c.code === pair.base)?.name || pair.base}</span>
-                                <span className="text-[10px] px-1 rounded bg-panel3 text-muted2 leading-4">{KIND_LABEL[pair.kind] || pair.kind}</span>
+                                <span className="text-xs text-muted truncate max-w-[64px] sm:max-w-[84px]">{currencies.find((c) => c.code === pair.base)?.name || pair.base}</span>
+                                <span className="hidden sm:inline text-[10px] px-1 rounded bg-panel3 text-muted2 leading-4">{KIND_LABEL[pair.kind] || pair.kind}</span>
                               </div>
                             </div>
                           </div>
                         </td>
                         <td className="text-right num font-medium text-md">{formatPrice(ticker.last, pair.price_precision)}</td>
                         <td className="text-right">
-                          <span className={`inline-flex items-center justify-end rounded px-1.5 py-0.5 num text-base font-medium min-w-[78px] ${up ? 'text-up bg-up-soft' : 'text-down bg-down-soft'}`}>
+                          <span className={`inline-flex items-center justify-end rounded px-1 sm:px-1.5 py-0.5 num text-sm sm:text-base font-medium min-w-0 sm:min-w-[78px] ${up ? 'text-up bg-up-soft' : 'text-down bg-down-soft'}`}>
                             {formatPct(ticker.changePct24h)}
                           </span>
                         </td>
-                        <td className="text-right num text-sm">
+                        <td className="text-right num text-sm hidden lg:table-cell">
                           <div className="text-ink">{formatPrice(ticker.high24h, pair.price_precision)}</div>
                           <div className="text-muted mt-0.5">{formatPrice(ticker.low24h, pair.price_precision)}</div>
                         </td>
-                        <td className="text-right num text-sm">
+                        <td className="text-right num text-sm hidden md:table-cell">
                           <div>{formatCompact(ticker.vol24h)} <span className="text-muted text-xs">{pair.base}</span></div>
                           <div className="text-muted text-xs mt-0.5">买一 {formatPrice(ticker.bid, pair.price_precision)}</div>
                         </td>
-                        <td className="text-right num text-base">${formatCompact(ticker.volQuote24h)}</td>
-                        <td className="text-right">
+                        <td className="text-right num text-base hidden sm:table-cell">${formatCompact(ticker.volQuote24h)}</td>
+                        <td className="text-right hidden lg:table-cell">
                           <div className="flex justify-end">
                             {sparklines[pair.symbol] ? <Sparkline values={sparklines[pair.symbol]} positive={up} width={96} height={32} /> : <Skeleton className="h-7 w-[88px]" />}
                           </div>
                         </td>
-                        <td className="text-right">
+                        <td className="text-right hidden sm:table-cell">
                           <button
                             onClick={(e) => { e.stopPropagation(); router.push(`/trade/${pair.symbol}`); }}
                             className="btn btn-outline btn-sm text-xs"

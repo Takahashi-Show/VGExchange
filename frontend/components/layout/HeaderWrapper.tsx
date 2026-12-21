@@ -3,6 +3,7 @@
 import { usePathname } from 'next/navigation';
 import Header from './Header';
 import TickerTape from './TickerTape';
+import MobileNav from './MobileNav';
 
 export default function HeaderWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || '/';
@@ -15,8 +16,9 @@ export default function HeaderWrapper({ children }: { children: React.ReactNode 
         <div className="sticky top-[56px] z-40">
           <TickerTape />
         </div>
-        <main className="min-h-[calc(100vh-86px)]">{children}</main>
+        <main className="min-h-[calc(100vh-86px)] has-bottom-nav">{children}</main>
       </div>
+      <MobileNav />
     </>
   );
 }

@@ -76,7 +76,7 @@ export default function DepthChart({ depth, pair, ticker }: { depth: DepthData |
   }, [depth, size]);
 
   return (
-    <div className="flex-1 min-w-[220px] h-full flex flex-col bg-panel">
+    <div className="w-full h-full min-w-0 flex flex-col bg-panel">
       <div className="h-[30px] shrink-0 flex items-center justify-between px-3">
         <span className="text-sm font-semibold text-ink">深度图</span>
         <span className="text-2xs text-muted2 num">{ticker ? formatPct(chart?.spreadPct ?? 0, 2, false) : '--'} 价差</span>

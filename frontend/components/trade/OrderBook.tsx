@@ -42,7 +42,7 @@ export default function OrderBook({ depth, pair, ticker }: { depth: DepthData | 
   const up = (ticker?.changePct24h ?? 0) >= 0;
 
   return (
-    <div className="w-[248px] shrink-0 h-full flex flex-col border-r border-line bg-panel">
+    <div className="w-full h-full min-w-0 flex flex-col bg-panel xl:border-r border-line">
       <div className="h-[30px] shrink-0 flex items-center justify-between px-3">
         <span className="text-sm font-semibold text-ink">盘口</span>
         <div className="flex items-center gap-0.5">
@@ -66,7 +66,7 @@ export default function OrderBook({ depth, pair, ticker }: { depth: DepthData | 
         {mode !== 'bids' && (
           <div>
             {askDisplay.map((row, i) => (
-              <div key={`a-${row.price}-${i}`} className="relative h-[16px] flex items-center px-2.5 text-xs num">
+              <div key={`a-${row.price}-${i}`} className="relative h-[15px] flex items-center px-2.5 text-xs num">
                 <span className="depth-bar bg-down" style={{ width: `${(row.cum / maxCum) * 100}%` }} />
                 <span className="w-1/3 text-down relative z-10">{formatPrice(row.price, pair.price_precision)}</span>
                 <span className="w-1/3 text-right text-ink/90 relative z-10">{fmtQty(row.qty)}</span>
@@ -82,7 +82,7 @@ export default function OrderBook({ depth, pair, ticker }: { depth: DepthData | 
         {mode !== 'asks' && (
           <div>
             {bids.map((row, i) => (
-              <div key={`b-${row.price}-${i}`} className="relative h-[16px] flex items-center px-2.5 text-xs num">
+              <div key={`b-${row.price}-${i}`} className="relative h-[15px] flex items-center px-2.5 text-xs num">
                 <span className="depth-bar bg-up" style={{ width: `${(row.cum / maxCum) * 100}%` }} />
                 <span className="w-1/3 text-up relative z-10">{formatPrice(row.price, pair.price_precision)}</span>
                 <span className="w-1/3 text-right text-ink/90 relative z-10">{fmtQty(row.qty)}</span>

@@ -39,7 +39,7 @@ export function StatCard({
         <span className="text-xs text-muted">{label}</span>
         {icon && <span className={`w-7 h-7 rounded-lg border flex items-center justify-center ${colorMap[accent || 'muted']}`}>{icon}</span>}
       </div>
-      <div className="text-[22px] font-bold text-ink num mt-1.5 leading-tight break-all">{value}</div>
+      <div className="text-[19px] sm:text-[22px] font-bold text-ink num mt-1.5 leading-tight break-words">{value}</div>
       {sub && <div className="text-[11px] text-muted mt-1 leading-relaxed">{sub}</div>}
     </div>
   );

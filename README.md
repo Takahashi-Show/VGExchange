@@ -19,6 +19,7 @@ VGExchange is free and open-source software distributed under the [MIT License](
 - **Three account types**: Spot / Futures / Funding, with free transfers between accounts, simulated deposits, and one-click reset.
 - **Admin dashboard**: User management, order/ledger queries, currency and trading pair configuration, hot-reloadable system parameters, CSV export.
 - **Professional charts**: Candlestick + volume + MA/EMA, 7 intervals, real-time updates via WebSocket.
+- **Responsive UI**: Bottom navigation on phones, single-column mobile / two-column tablet / three-column desktop trading workspace, bottom-sheet modals on small screens, adaptive market tables and admin dashboard.
 
 ## Quick Start
 

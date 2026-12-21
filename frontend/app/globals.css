@@ -351,3 +351,171 @@ input[type='range'].vg-range::-moz-range-thumb {
   background-clip: text;
   color: transparent;
 }
+
+/* ============================================================
+   响应式：移动端 / 平板适配
+   ============================================================ */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 移动端底部导航栏预留高度 */
+.has-bottom-nav {
+  padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 768px) {
+  .has-bottom-nav {
+    padding-bottom: 0;
+  }
+}
+
+/* ---------- 交易页工作区：手机纵向堆叠 / 平板双列 / 桌面三列 ---------- */
+.trade-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.trade-layout > .tl-watch {
+  display: none;
+}
+.tl-chart {
+  height: 300px;
+  flex: none;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+}
+.tl-book {
+  height: 320px;
+  flex: none;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+}
+.tl-order {
+  flex: none;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+}
+.tl-tabs {
+  height: 340px;
+  flex: none;
+  min-height: 0;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+}
+@media (min-width: 640px) {
+  .tl-chart {
+    height: 360px;
+  }
+  .tl-book {
+    height: 320px;
+  }
+  .tl-tabs {
+    height: 320px;
+  }
+}
+
+/* 平板：图表/盘口/委托 在左，下单面板固定在右列 */
+@media (min-width: 768px) and (max-width: 1279.98px) {
+  .trade-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-rows: minmax(220px, 1fr) 300px 220px;
+    grid-template-areas:
+      'chart order'
+      'book order'
+      'tabs order';
+    height: 100%;
+    min-height: 0;
+  }
+  .tl-chart {
+    grid-area: chart;
+    height: auto;
+  }
+  .tl-book {
+    grid-area: book;
+    height: auto;
+  }
+  .tl-order {
+    grid-area: order;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .tl-tabs {
+    grid-area: tabs;
+    height: auto;
+  }
+}
+
+/* 桌面：自选 / 图表+盘口+委托 / 下单面板 三列 */
+@media (min-width: 1280px) {
+  .trade-layout {
+    display: grid;
+    grid-template-columns: 224px minmax(0, 1fr) 304px;
+    grid-template-rows: minmax(0, 1fr) 280px 194px;
+    grid-template-areas:
+      'watch chart order'
+      'watch book order'
+      'watch tabs order';
+    height: 100%;
+    min-height: 0;
+  }
+  .trade-layout > .tl-watch {
+    display: flex;
+    grid-area: watch;
+    height: 100%;
+  }
+  .tl-chart {
+    grid-area: chart;
+    height: auto;
+  }
+  .tl-book {
+    grid-area: book;
+    height: auto;
+  }
+  .tl-order {
+    grid-area: order;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .tl-tabs {
+    grid-area: tabs;
+    height: auto;
+  }
+}
+@media (min-width: 1536px) {
+  .trade-layout {
+    grid-template-columns: 224px minmax(0, 1fr) 322px;
+  }
+}
+
+/* 移动端弹窗底部安全区 */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* 小屏表格更紧凑 */
+@media (max-width: 767.98px) {
+  .table-vg th {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .table-vg td {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .modal-sheet-safe {
+    padding-bottom: max(20px, env(safe-area-inset-bottom, 0px));
+  }
+}

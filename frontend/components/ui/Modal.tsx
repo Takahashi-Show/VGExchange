@@ -44,7 +44,7 @@ export default function Modal({
   if (!mounted || !open) return null;
   return createPortal(
     <div
-      className="fixed inset-0 z-[120] flex items-center justify-center p-4 animate-fadeIn"
+      className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center sm:p-4 animate-fadeIn"
       style={{ background: 'rgba(0,0,0,0.62)', backdropFilter: 'blur(3px)' }}
       onMouseDown={(e) => {
         if (closeOnOverlay && e.target === e.currentTarget) onClose();
@@ -53,11 +53,14 @@ export default function Modal({
       aria-modal="true"
     >
       <div
-        className="w-full bg-panel border border-line2 rounded-xl shadow-2xl animate-slideIn max-h-[90vh] flex flex-col"
+        className="w-full bg-panel border border-line2 rounded-t-2xl sm:rounded-xl shadow-2xl animate-slideIn max-h-[92dvh] sm:max-h-[90vh] flex flex-col"
         style={{ maxWidth: width, boxShadow: 'var(--shadow)' }}
       >
+        <div className="sm:hidden pt-2.5 pb-1 flex justify-center shrink-0">
+          <span className="h-1 w-10 rounded-full bg-line2" />
+        </div>
         {(title || subtitle) && (
-          <div className="flex items-start justify-between gap-3 px-5 pt-5 pb-3">
+          <div className="flex items-start justify-between gap-3 px-4 sm:px-5 pt-2 sm:pt-5 pb-3">
             <div>
               <div className={clsx('text-[16px] font-semibold', danger ? 'text-down' : 'text-ink')}>{title}</div>
               {subtitle && <div className="text-sm text-muted mt-1 leading-relaxed">{subtitle}</div>}
@@ -67,8 +70,8 @@ export default function Modal({
             </button>
           </div>
         )}
-        <div className="px-5 py-3 overflow-y-auto scroll-thin flex-1">{children}</div>
-        {footer && <div className="px-5 pb-5 pt-3 flex items-center justify-end gap-2.5">{footer}</div>}
+        <div className="px-4 sm:px-5 py-3 overflow-y-auto scroll-thin flex-1 overscroll-contain">{children}</div>
+        {footer && <div className="modal-sheet-safe px-4 sm:px-5 pt-3 pb-4 sm:pb-5 flex items-center justify-end gap-2.5 shrink-0 border-t border-line/60 sm:border-t-0">{footer}</div>}
       </div>
     </div>,
     document.body
